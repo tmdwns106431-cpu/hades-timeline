@@ -448,7 +448,7 @@ export default function Page() {
 
       <section className="notice-banner" aria-label="공지사항">
         <button type="button" className="notice-banner-toggle" aria-expanded={noticeExpanded} onClick={() => setNoticeExpanded((value) => !value)}>
-          <span className="notice-banner-label"><strong>NOTICE</strong><span className="notice-banner-summary">하데스 미니앨범 《ZOOM》 12월 9일 발매 예정</span></span>
+          <span className="notice-banner-label"><strong>NOTICE</strong><span className="notice-banner-summary">하데스 미니앨범 《ZOOM,ABC》 12월 9일 발매 </span></span>
           <span aria-hidden="true">{noticeExpanded ? "−" : "+"}</span>
         </button>
         {noticeExpanded && <div className="notice-banner-detail"><strong>하데스 미니앨범 《ZOOM》</strong><br />2026년 12월 9일 발매 예정입니다. 새로운 음악을 기대해 주세요.</div>}
@@ -500,7 +500,7 @@ export default function Page() {
 
           <section className="panel"><div className="panel-inner"><h3 className="panel-title">THE MEMBERS <small>멤버별 기록</small></h3><div className="member-list"><button className={`member-row ${memberFilter === "전체" ? "active" : ""}`} onClick={() => setMemberFilter("전체")}><span className="member-name"><i className="member-dot" style={{ color: "#b7a0ff", background: "#b7a0ff" }} />전체 멤버</span><span className="member-count">{events.length}</span></button>{totalMembers.map((member) => <button key={member.name} className={`member-row ${memberFilter === member.name ? "active" : ""}`} onClick={() => setMemberFilter(memberFilter === member.name ? "전체" : member.name)}><span className="member-name"><i className="member-dot" style={{ color: member.color, background: member.color }} />{member.name}</span><span className="member-count">{member.count}</span></button>)}</div></div></section>
 
-          <section className="panel anniversary-panel"><div className="panel-inner"><h3 className="panel-title">NEXT RELEASE <small>COMING SOON</small></h3><div className="anniversary-date">2026.12.09 · MINI ALBUM</div><div className="anniversary-name">ZOOM</div><div className="anniversary-count">{albumReleaseDaysLeft >= 0 ? `D-${albumReleaseDaysLeft}` : "RELEASE DAY HAS PASSED"}</div><div className="anniversary-note">하데스 미니앨범 《ZOOM》 발매 예정</div></div></section>
+          <section className="panel anniversary-panel"><div className="panel-inner"><h3 className="panel-title">NEXT RELEASE <small>COMING SOON</small></h3><div className="anniversary-date">2026.12.09 · MINI ALBUM</div><div className="anniversary-name">ZOOM,ABC</div><div className="anniversary-count">{albumReleaseDaysLeft >= 0 ? `D-${albumReleaseDaysLeft}` : "RELEASE DAY HAS PASSED"}</div><div className="anniversary-note">하데스 미니앨범 《ZOOM》 발매 예정</div></div></section>
         </aside>
 
         <section className="main-content">
