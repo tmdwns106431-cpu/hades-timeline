@@ -45,10 +45,26 @@ async function getStatus(member: (typeof MEMBERS)[number]) {
   return { id: member.id, name: member.name, live: null, error: "SOOP 상태 조회 실패" };
 }
 
-export async function GET() {
+// 같은 서버에서는 30초 동안 결과를 재사용해요. 방문자가 많아도 SOOP 조회는 30초에 한 번만 나가요.
+const CACHE_MS = 30_000;
+type CacheEntry = { at: number; body: { statuses: Awaited<ReturnType<typeof getStatus>>[]; checkedAt: string } };
+let cache: CacheEntry | null = null;
+let inFlight: Promise<CacheEntry> | null = null;
+
+async function refresh(): Promise<CacheEntry> {
   const statuses = await Promise.all(MEMBERS.map(getStatus));
-  return NextResponse.json(
-    { statuses, checkedAt: new Date().toISOString() },
-    { headers: { "Cache-Control": "no-store, max-age=0" } },
-  );
+  const entry: CacheEntry = { at: Date.now(), body: { statuses, checkedAt: new Date().toISOString() } };
+  cache = entry;
+  return entry;
+}
+
+export async function GET() {
+  let entry: CacheEntry;
+  if (cache && Date.now() - cache.at <= CACHE_MS) {
+    entry = cache;
+  } else {
+    inFlight ??= refresh().finally(() => { inFlight = null; });
+    entry = await inFlight;
+  }
+  return NextResponse.json(entry.body, { headers: { "Cache-Control": "no-store, max-age=0" } });
 }
