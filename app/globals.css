@@ -411,3 +411,21 @@ button { cursor: pointer; }
   .soc-hd { display: none; }
   .site-ft { flex-direction: column; align-items: flex-start; }
 }
+
+/* ---------- 갤러리 (별도 관리) ---------- */
+.gal-tile { display: block; min-width: 0; }
+.gal-cmd { margin-bottom: 4px; }
+.gal-item { position: relative; }
+.gal-item .admin-row { margin-top: 4px; padding-top: 8px; }
+.gal-pin { position: absolute; top: 8px; left: 8px; padding: 2px 10px; border-radius: 99px; background: rgba(6, 4, 20, 0.75); color: var(--gold); font-size: 12px; font-style: normal; box-shadow: 0 0 0 1px rgba(234, 215, 164, 0.5); }
+.lb { background: rgba(3, 2, 10, 0.9); }
+.lb-body { position: relative; display: flex; flex-direction: column; align-items: center; gap: 14px; max-width: min(96vw, 1200px); }
+.lb-body img { max-width: 100%; max-height: 74vh; border-radius: 16px; box-shadow: 0 0 60px rgba(120, 80, 255, 0.5); }
+.lb-cap { display: flex; flex-direction: column; align-items: center; text-align: center; max-width: 640px; }
+.lb-cap p { margin: 6px 0 0; color: #dcd4f0; font-size: 14px; }
+.lb-nav { position: absolute; top: 38%; width: 46px; height: 46px; border-radius: 50%; border: 0; background: rgba(20, 14, 52, 0.8); box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.15); font-size: 26px; line-height: 1; color: #fff; }
+.lb-prev { left: -8px; } .lb-next { right: -8px; }
+.lb-close { position: absolute; top: -14px; right: -6px; width: 38px; height: 38px; border-radius: 50%; border: 0; background: rgba(20, 14, 52, 0.9); box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.15); font-size: 22px; color: #fff; }
+.up-list { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 14px; max-height: 190px; overflow-y: auto; }
+.up-list img { width: 84px; height: 84px; object-fit: cover; border-radius: 10px; box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.12); }
+@media (max-width: 700px) { .lb-prev { left: 0; } .lb-next { right: 0; } }

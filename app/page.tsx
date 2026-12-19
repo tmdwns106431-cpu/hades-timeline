@@ -8,6 +8,7 @@ import { useSoop } from "@/lib/use-soop";
 import { MemberAvatar } from "@/components/member-avatar";
 import { CountUp } from "@/components/count-up";
 import { useKoreaNow } from "@/lib/use-clock";
+import { useGalleryPreview } from "@/lib/use-gallery-preview";
 import {
   DEBUT_DATE, MEMBERS, daysUntil, dateStringToUtcDay, formatDate, formatShortDate, formatTime, getKoreaDateString, isUpcoming,
 } from "@/lib/timeline";
@@ -15,11 +16,12 @@ import {
 export default function HomePage() {
   const { events, loading, adminMode, openNew, openEdit, deleteEvent } = useStore();
   const { statuses } = useSoop();
+  const gallery = useGalleryPreview();
   const { today, time: nowTime } = useKoreaNow();
   const daysActive = Math.max(0, dateStringToUtcDay(today) - dateStringToUtcDay(DEBUT_DATE));
 
   // 모든 칸은 관리자가 입력한 timeline 기록에서 자동으로 만들어져요. 새 테이블은 필요 없습니다.
-  const { latestRelease, onThisDay, upcoming, milestones, gallery } = useMemo(() => {
+  const { latestRelease, onThisDay, upcoming, milestones } = useMemo(() => {
     const past = events.filter((event) => event.date <= today);
     const latestRelease = past.find((event) => event.category === "음원") ?? null;
     const onThisDay = events.filter((event) => event.date.slice(5) === today.slice(5) && event.date.slice(0, 4) < today.slice(0, 4)).slice(0, 3);
@@ -27,8 +29,7 @@ export default function HomePage() {
     const marked = past.filter((event) => event.pinned || event.important);
     const pool = marked.length >= 2 ? marked : past;
     const milestones = pool.slice(0, 4).reverse();
-    const gallery = events.filter((event) => event.imageUrl).slice(0, 5); // 타임라인 기록에 올린 사진
-    return { latestRelease, onThisDay, upcoming, milestones, gallery };
+    return { latestRelease, onThisDay, upcoming, milestones };
   }, [events, today, nowTime]);
 
   const liveMembers = MEMBERS.filter((member) => statuses[member.soopId]?.live);
@@ -135,9 +136,11 @@ export default function HomePage() {
       <section className="gp">
         <div className="ph"><span>갤러리<span className="sb">하데스의 소중한 순간들</span></span><Link href="/gallery" className="sb">더보기 &gt;</Link></div>
         <div className="gal-row">
-          {gallery.map((event) => (
-            // eslint-disable-next-line @next/next/no-img-element
-            <img key={event.id} src={event.imageUrl || undefined} alt={event.title} loading="lazy" decoding="async" referrerPolicy="no-referrer" />
+          {gallery.map((item) => (
+            <Link key={item.id} href="/gallery" className="gal-tile">
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img src={item.url} alt={item.title ?? "갤러리 사진"} loading="lazy" decoding="async" referrerPolicy="no-referrer" />
+            </Link>
           ))}
           {/* 사진이 5장보다 적으면 멤버 사진으로 채워서, 칸 크기가 항상 일정해요 */}
           {MEMBERS.slice(0, Math.max(0, 5 - gallery.length)).map((member) => (

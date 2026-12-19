@@ -24,3 +24,8 @@ export async function compressImage(file: File, maxSize = 1600): Promise<File> {
   if (file.type === "image/gif") return file;
   return (await toWebp(file, maxSize, 0.86, false)) ?? file;
 }
+
+// 목록용 작은 사진(썸네일): 가장 긴 변 480px webp. 갤러리 목록이 가볍게 뜨도록 따로 저장해요.
+export async function makeThumbnail(file: File, maxSize = 480): Promise<File | null> {
+  return toWebp(file, maxSize, 0.8, true);
+}
