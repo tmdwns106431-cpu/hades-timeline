@@ -2,7 +2,7 @@
 
 import { useState, type CSSProperties, type ReactNode } from "react";
 import { useStore } from "@/lib/store";
-import { GROUP_COLOR, daysUntil, formatDate, getKoreaDateString, getMembers, youtubeId, type TimelineEvent } from "@/lib/timeline";
+import { GROUP_COLOR, daysUntil, formatDate, formatTime, getKoreaDateString, getMembers, youtubeId, type TimelineEvent } from "@/lib/timeline";
 import { GroupAvatars, MemberAvatar } from "@/components/member-avatar";
 
 // 설명 속 주소(https://...)를 눌러서 열 수 있는 링크로 바꿔요. SOOP 다시보기 주소는 "다시보기 ▶"로 보여줘요.
@@ -39,7 +39,7 @@ export function EventCard({ event, compact = false }: { event: TimelineEvent; co
           <span className="av-stack">{members.map((item) => <MemberAvatar key={item.slug} member={item} size={28} />)}</span>
         ) : <GroupAvatars size={26} />}
         <span className="tag">
-          {formatDate(event.date)}{event.time ? ` ${event.time}` : ""} · {members.length ? members.map((item) => item.name).join("·") : "HADES"} · {event.category}
+          {formatDate(event.date)}{event.time ? ` ${formatTime(event.time)}` : ""} · {members.length ? members.map((item) => item.name).join("·") : "HADES"} · {event.category}
         </span>
         {until > 0 && <span className="badge badge-live">예정 D-{until}</span>}
         {until === 0 && <span className="badge badge-live">오늘</span>}

@@ -9,7 +9,8 @@ import { Calendar } from "@/components/calendar";
 import { EventCard } from "@/components/event-card";
 import { MemberAvatar } from "@/components/member-avatar";
 import { SoopImport } from "@/components/soop-import";
-import { MEMBERS, MONTH_NAMES, eventHasMember, getKoreaDateString, youtubeId, type TimelineEvent } from "@/lib/timeline";
+import { MEMBERS, MONTH_NAMES, eventHasMember, isUpcoming, youtubeId, type TimelineEvent } from "@/lib/timeline";
+import { useKoreaNow } from "@/lib/use-clock";
 
 const PAGE_SIZE = 20;
 const STATUS = [["all", "전체"], ["upcoming", "예정"], ["past", "지난 기록"]] as const;
@@ -23,7 +24,7 @@ export function TimelineView() {
   const [visible, setVisible] = useState(PAGE_SIZE);
   const [advanced, setAdvanced] = useState(false);
   const [importOpen, setImportOpen] = useState(false);
-  const today = getKoreaDateString();
+  const { today, time: nowTime } = useKoreaNow();
 
   const category = params.get("cat") ?? "전체";
   const memberSlug = params.get("member") ?? "";
@@ -61,8 +62,8 @@ export function TimelineView() {
       if (normalized && !`${event.title} ${event.description ?? ""} ${event.category} ${event.activityType ?? ""}`.toLowerCase().includes(normalized)) return false;
       if (category !== "전체" && event.category !== category) return false;
       if (member && !eventHasMember(event, member.name)) return false;
-      if (status === "upcoming" && event.date <= today) return false;
-      if (status === "past" && event.date > today) return false;
+      if (status === "upcoming" && !isUpcoming(event, today, nowTime)) return false;
+      if (status === "past" && isUpcoming(event, today, nowTime)) return false;
       if (year && !event.date.startsWith(year)) return false;
       if (month && event.date.slice(5, 7) !== month) return false;
       if (type && event.activityType !== type) return false;
@@ -77,7 +78,7 @@ export function TimelineView() {
       if (sortOrder === "title") return a.title.localeCompare(b.title, "ko");
       return b.date.localeCompare(a.date) || (b.time ?? "").localeCompare(a.time ?? "");
     });
-  }, [events, query, category, member, status, year, month, type, date, importantOnly, pinnedOnly, mediaOnly, sortOrder, today]);
+  }, [events, query, category, member, status, year, month, type, date, importantOnly, pinnedOnly, mediaOnly, sortOrder, today, nowTime]);
 
   // 활성 필터를 눌러서 하나씩 해제할 수 있는 알약 목록
   const pills: { key: string; label: string; clear: () => void }[] = [];

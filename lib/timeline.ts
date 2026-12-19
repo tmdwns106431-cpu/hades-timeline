@@ -50,6 +50,13 @@ export const MEMBERS: Member[] = [
   { name: "띵귤", slug: "ddinggyul", color: "#ffd85a", soopId: "singgyul", soopUrl: "https://www.sooplive.com/station/singgyul", image: "/members/ddinggyul.png" },
 ];
 
+// 공식 링크: 주소가 바뀌면 여기만 고치면 돼요
+export const LINKS = {
+  cafe: "https://cafe.naver.com/moomoo",
+  youtube: "https://www.youtube.com/@HADES_offi",
+  debutPv: "https://youtu.be/J82aRVvDOwk",
+} as const;
+
 export const GROUP_COLOR = "#ffe08a";
 export const DEBUT_DATE = "2025-09-05";
 export const DEFAULT_CATEGORIES = ["개인", "단체", "일정", "수상", "데뷔", "음원", "콘텐츠", "방송", "기타"];
@@ -64,9 +71,10 @@ export function toEvent(row: EventRow): TimelineEvent {
     time: row.time ?? "",
     title: row.title ?? "제목 없는 기록",
     description: row.description ?? "",
-    imageUrl: row.image_url ?? null,
-    imageKey: row.image_key ?? null,
-    youtubeUrl: row.youtube_url ?? null,
+    // DB에 빈 문자열("")이 들어 있어도 "값 없음(null)"으로 통일해요
+    imageUrl: row.image_url?.trim() || null,
+    imageKey: row.image_key || null,
+    youtubeUrl: row.youtube_url?.trim() || null,
     important: Boolean(row.important),
     pinned: Boolean(row.pinned),
     category: row.category ?? "기타",
@@ -116,6 +124,26 @@ export function getKoreaDateString(date: Date = new Date()) {
   }).formatToParts(date);
   const values = Object.fromEntries(parts.map((part) => [part.type, part.value]));
   return `${values.year}-${values.month}-${values.day}`;
+}
+
+export function getKoreaTimeString(date: Date = new Date()) {
+  const parts = new Intl.DateTimeFormat("en-GB", { timeZone: "Asia/Seoul", hour: "2-digit", minute: "2-digit", hourCycle: "h23" }).formatToParts(date);
+  const values = Object.fromEntries(parts.map((part) => [part.type, part.value]));
+  return `${values.hour}:${values.minute}`;
+}
+
+// 다가오는 일정인지 판단해요.
+// - 오늘보다 뒤 날짜: 예정 / 오늘보다 앞 날짜: 지난 기록
+// - 오늘: 시간이 없으면 하루 종일 예정, 시간이 있으면 그 시간이 아직 안 지났을 때만 예정
+export function isUpcoming(event: { date: string; time?: string | null }, today: string, nowTime: string) {
+  if (event.date > today) return true;
+  if (event.date < today) return false;
+  const time = (event.time ?? "").slice(0, 5);
+  return !time || time >= nowTime;
+}
+
+export function formatTime(time?: string | null) {
+  return time ? time.slice(0, 5) : "";
 }
 
 export function dateStringToUtcDay(date: string) {

@@ -324,9 +324,9 @@ button { cursor: pointer; }
 .live-item.is-live { box-shadow: 0 0 40px -6px rgba(117, 240, 161, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.12); }
 .gal-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 16px; }
 .gal-item { margin: 0; }
-.gal-item button { position: relative; display: block; width: 100%; padding: 0; border: 0; border-radius: 18px; overflow: hidden; background: none; aspect-ratio: 16 / 10; box-shadow: 0 14px 34px -14px rgba(70, 40, 200, 0.9), inset 0 0 0 1px rgba(255, 255, 255, 0.1); }
+.gal-item > button { position: relative; display: block; width: 100%; padding: 0; border: 0; border-radius: 18px; overflow: hidden; background: none; aspect-ratio: 16 / 10; box-shadow: 0 14px 34px -14px rgba(70, 40, 200, 0.9), inset 0 0 0 1px rgba(255, 255, 255, 0.1); }
 .gal-item img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.35s; }
-.gal-item button:hover img { transform: scale(1.07); }
+.gal-item > button:hover img { transform: scale(1.07); }
 .gal-item figcaption { display: flex; flex-direction: column; padding: 8px 2px; font-size: 14px; }
 .lightbox { max-width: 92vw; max-height: 90vh; border-radius: 16px; box-shadow: 0 0 60px rgba(120, 80, 255, 0.5); }
 
@@ -397,4 +397,17 @@ button { cursor: pointer; }
 }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
+}
+
+/* ---------- 공식 링크 아이콘 ---------- */
+.soc { display: flex; gap: 8px; align-items: center; }
+.soc a { position: relative; display: grid; place-items: center; width: 38px; height: 38px; border-radius: 50%; color: var(--acc); background: linear-gradient(180deg, rgba(255, 255, 255, 0.11), rgba(255, 255, 255, 0.025)); box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.12), inset 0 0 0 1px rgba(255, 255, 255, 0.08); transition: transform 0.15s, color 0.2s, box-shadow 0.2s; }
+.soc a:hover { color: var(--gold); transform: translateY(-2px); box-shadow: inset 0 0 0 1px rgba(234, 215, 164, 0.6), 0 8px 20px -6px rgba(143, 115, 255, 0.8); }
+.soc-tip { position: absolute; top: calc(100% + 8px); left: 50%; transform: translateX(-50%); padding: 4px 10px; border-radius: 8px; background: rgba(8, 6, 24, 0.95); box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.1); font-size: 12px; white-space: nowrap; color: var(--txt); opacity: 0; pointer-events: none; transition: opacity 0.15s; z-index: 10; }
+.soc a:hover .soc-tip, .soc a:focus-visible .soc-tip { opacity: 1; }
+.soc-ft .soc-tip { top: auto; bottom: calc(100% + 8px); }
+
+@media (max-width: 700px) {
+  .soc-hd { display: none; }
+  .site-ft { flex-direction: column; align-items: flex-start; }
 }

@@ -6,6 +6,7 @@ import { useEffect, useState } from "react";
 import { useStore } from "@/lib/store";
 import { LoginModal } from "@/components/login-modal";
 import { EventEditor } from "@/components/event-editor";
+import { SocialLinks } from "@/components/social-links";
 
 const ICONS: Record<string, React.ReactNode> = {
   "/": <path d="M3 11l9-8 9 8v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z" />,
@@ -68,6 +69,7 @@ export function SiteShell({ children }: { children: React.ReactNode }) {
           })}
         </nav>
         <div className="hd-right">
+          <SocialLinks className="soc-hd" />
           {adminMode ? (
             <>
               <span className="pill" title={sessionEmail ?? ""}>관리자 모드</span>
@@ -89,6 +91,7 @@ export function SiteShell({ children }: { children: React.ReactNode }) {
 
       <footer className="site-ft">
         <span className="o">ALWAYS WITH HADES</span>
+        <SocialLinks className="soc-ft" />
         <span>© HADES TIMELINE</span>
       </footer>
 
