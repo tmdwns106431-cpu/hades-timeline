@@ -430,3 +430,18 @@ button { cursor: pointer; }
 .up-list { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 14px; max-height: 190px; overflow-y: auto; }
 .up-list img { width: 84px; height: 84px; object-fit: cover; border-radius: 10px; box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.12); }
 @media (max-width: 700px) { .lb-prev { left: 0; } .lb-next { right: 0; } }
+
+/* ---------- 모바일 다듬기: 긴 제목·주소 줄바꿈, 헤더 정리 ---------- */
+.card h3 { overflow-wrap: anywhere; }
+.release > div { min-width: 0; }
+.release .gold { overflow-wrap: anywhere; word-break: keep-all; line-height: 1.4; }
+.strip li > span { min-width: 0; overflow-wrap: anywhere; }
+@media (max-width: 700px) {
+  .ph { flex-wrap: nowrap; align-items: center; }
+  .ph > span:first-child { min-width: 0; }
+  .ph > span:first-child .sb { display: none; }
+  .ph > .sb:last-child { flex: none; white-space: nowrap; }
+  .gp { padding: 18px 16px; }
+  .strip li { align-items: flex-start; }
+  .strip li i { margin-top: 5px; flex: none; }
+}

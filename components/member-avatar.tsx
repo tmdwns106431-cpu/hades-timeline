@@ -2,14 +2,14 @@ import Image from "next/image";
 import type { CSSProperties } from "react";
 import { MEMBERS, type Member } from "@/lib/timeline";
 
-export function MemberAvatar({ member, size = 36, dim = false }: { member: Member; size?: number; dim?: boolean }) {
+export function MemberAvatar({ member, size = 36, dim = false, eager = false }: { member: Member; size?: number; dim?: boolean; eager?: boolean }) {
   return (
     <span
       className={`av${dim ? " av-dim" : ""}`}
       style={{ width: size, height: size, "--c": member.color } as CSSProperties}
       title={member.name}
     >
-      <Image src={member.image} alt={member.name} fill sizes={`${size * 2}px`} />
+      <Image src={member.image} alt={member.name} fill sizes={`${size * 2}px`} loading={eager ? "eager" : undefined} />
     </span>
   );
 }

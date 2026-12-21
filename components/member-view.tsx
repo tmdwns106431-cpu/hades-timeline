@@ -29,7 +29,7 @@ export function MemberView({ slug }: { slug: string }) {
   return (
     <div style={{ "--c": member.color } as CSSProperties}>
       <section className="gp member-head">
-        <MemberAvatar member={member} size={120} />
+        <MemberAvatar member={member} size={120} eager />
         <div>
           <p className="eyebrow o">MEMBER</p>
           <h1 className="ttl o">{member.name}</h1>

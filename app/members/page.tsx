@@ -23,7 +23,7 @@ export default function MembersPage() {
           const live = Boolean(statuses[member.soopId]?.live);
           return (
             <Link key={member.slug} href={`/members/${member.slug}`} className="member-card" style={{ "--c": member.color } as CSSProperties}>
-              <span className="member-photo"><Image src={member.image} alt={member.name} fill sizes="(max-width: 700px) 45vw, 240px" /></span>
+              <span className="member-photo"><Image src={member.image} alt={member.name} fill sizes="(max-width: 700px) 45vw, 240px" loading="eager" /></span>
               <strong>{member.name}</strong>
               <span className="m">기록 {count}개{live ? " · " : ""}{live && <em className="live-dot">● 방송 중</em>}</span>
               <span className="more-link">기록 보기 →</span>

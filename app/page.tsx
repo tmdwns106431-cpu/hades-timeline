@@ -51,7 +51,7 @@ export default function HomePage() {
         <div className="hero-members">
           {MEMBERS.map((member, index) => (
             <Link key={member.slug} href={`/members/${member.slug}`} className="mc" style={{ "--c": member.color, marginTop: index % 2 ? 34 : index === 2 ? 0 : 14 } as CSSProperties}>
-              <Image src={member.image} alt={member.name} fill sizes="140px" />
+              <Image src={member.image} alt={member.name} fill sizes="140px" loading="eager" />
               <b>{member.name}</b>
             </Link>
           ))}
