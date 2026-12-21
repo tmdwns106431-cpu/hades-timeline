@@ -186,10 +186,11 @@ button { cursor: pointer; }
 .strip li.last i::after { content: ""; position: absolute; inset: 0; border-radius: 50%; border: 2px solid var(--gold); animation: ring 2s ease-out infinite; }
 .strip li.last b, .strip li.last { color: var(--gold); }
 .sched { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; font-size: 14px; }
-.sched li { display: flex; gap: 12px; align-items: center; padding: 8px; border-radius: 14px; background: rgba(255, 255, 255, 0.04); }
+.sched li { display: flex; gap: 12px; align-items: flex-start; padding: 10px 12px 10px 10px; border-radius: 14px; background: rgba(255, 255, 255, 0.04); }
 .sched-body { flex: 1; min-width: 0; display: flex; flex-direction: column; }
-.sched-body b { font-weight: 500; }
-.sched-admin { display: flex; gap: 6px; flex: none; }
+.sched-body b { font-weight: 500; line-height: 1.4; word-break: keep-all; overflow-wrap: anywhere; }
+.sched-body small { margin-top: 2px; }
+.sched-admin { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
 .dtb { flex: none; width: 50px; border-radius: 12px; text-align: center; font-size: 14px; font-weight: 700; line-height: 1.3; padding: 7px 0; color: #fff; white-space: pre-line; background: linear-gradient(160deg, #5f43ea, #8f73ff); box-shadow: 0 8px 20px -8px rgba(110, 76, 255, 0.9), inset 0 1px 0 rgba(255, 255, 255, 0.3); }
 .gal-row { display: grid; grid-template-columns: repeat(5, 1fr); gap: 12px; }
 .gal-row img, .gal-fallback { position: relative; width: 100%; min-width: 0; aspect-ratio: 16 / 10; object-fit: cover; border-radius: 14px; overflow: hidden; box-shadow: 0 12px 28px -12px rgba(70, 40, 200, 0.8), inset 0 0 0 1px rgba(255, 255, 255, 0.1); transition: transform 0.25s; }

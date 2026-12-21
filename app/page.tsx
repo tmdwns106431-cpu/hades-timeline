@@ -119,13 +119,13 @@ export default function HomePage() {
                 <span className="sched-body">
                   <b>{event.title}</b>
                   <small className="m">{event.time ? `${formatTime(event.time)} · ` : ""}{daysUntil(event.date, today) === 0 ? "오늘" : `D-${daysUntil(event.date, today)}`}</small>
+                  {adminMode && (
+                    <span className="sched-admin">
+                      <button type="button" className="chip-btn" onClick={() => openEdit(event)}>수정</button>
+                      <button type="button" className="chip-btn chip-danger" onClick={() => void deleteEvent(event)}>삭제</button>
+                    </span>
+                  )}
                 </span>
-                {adminMode && (
-                  <span className="sched-admin">
-                    <button type="button" className="chip-btn" onClick={() => openEdit(event)}>수정</button>
-                    <button type="button" className="chip-btn chip-danger" onClick={() => void deleteEvent(event)}>삭제</button>
-                  </span>
-                )}
               </li>
             ))}
           </ul>
