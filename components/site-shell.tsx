@@ -1,5 +1,6 @@
 "use client";
 
+import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
@@ -57,8 +58,7 @@ export function SiteShell({ children }: { children: React.ReactNode }) {
     <div className="shell">
       <header className="site-hd">
         <Link href="/" className="brand" aria-label="HADES TIMELINE 홈">
-          <svg width="34" height="34" viewBox="0 0 34 34" fill="none" stroke="#c9b3ff" strokeWidth="1.5" aria-hidden="true"><path d="M17 2l3 12 12 3-12 3-3 12-3-12-12-3 12-3z" /></svg>
-          <span><b className="o">HADES</b><small className="o">TIMELINE</small></span>
+          <Image src="/hades-logo.webp" alt="HADES TIMELINE" width={1400} height={467} sizes="150px" loading="eager" className="brand-logo" />
         </Link>
         <nav className="nvp" aria-label="주요 메뉴">
           {NAV.map((item) => {
