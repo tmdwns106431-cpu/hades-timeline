@@ -47,7 +47,7 @@ export function SeasonalFx() {
 
   useEffect(() => {
     if (mode === "off" || !enabled) return;
-    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     const canvas = canvasRef.current;
     const ctx = canvas?.getContext("2d");
     if (!canvas || !ctx) return;
@@ -78,8 +78,8 @@ export function SeasonalFx() {
     let nextBurst = 0.8;
 
     if (mode === "xmas") {
-      const count = small ? 48 : 100;
-      for (let i = 0; i < count; i++) flakes.push({ x: rand(0, w), y: rand(0, h), r: rand(1.2, 3.8), vy: rand(24, 62), sway: rand(10, 30), phase: rand(0, 6.28), a: rand(0.45, 0.95) });
+      const count = small ? 56 : 130;
+      for (let i = 0; i < count; i++) flakes.push({ x: rand(0, w), y: rand(0, h), r: rand(1.4, 4.4), vy: rand(24, 62), sway: rand(10, 30), phase: rand(0, 6.28), a: rand(0.45, 0.95) });
     } else {
       const count = small ? 34 : 70;
       for (let i = 0; i < count; i++) pieces.push({ x: rand(0, w), y: rand(-h, h), pw: rand(5, 9), ph: rand(8, 14), rot: rand(0, 6.28), vr: rand(-3, 3), vy: rand(36, 80), vx: rand(-14, 14), color: CONFETTI[Math.floor(rand(0, CONFETTI.length))] });
@@ -151,9 +151,9 @@ export function SeasonalFx() {
         }
       }
       ctx.globalAlpha = 1;
-      raf = requestAnimationFrame(frame);
+      if (!reduced) raf = requestAnimationFrame(frame);
     };
-    raf = requestAnimationFrame(frame);
+    if (reduced) frame(performance.now()); else raf = requestAnimationFrame(frame);
 
     return () => {
       cancelAnimationFrame(raf);
@@ -173,6 +173,7 @@ export function SeasonalFx() {
     <>
       {enabled && <canvas ref={canvasRef} className="fx-canvas" aria-hidden="true" />}
       {enabled && mode === "xmas" && <div className="fx-lights" aria-hidden="true" />}
+      {enabled && mode === "xmas" && <div className="fx-drift" aria-hidden="true" />}
       <div className="fx-pill" role="status">
         <span>{mode === "xmas" ? "🎄 Merry Christmas" : "🎆 Happy New Year"}</span>
         <button type="button" onClick={toggle} aria-pressed={enabled}>{enabled ? "효과 끄기" : "효과 켜기"}</button>
