@@ -449,3 +449,31 @@ button { cursor: pointer; }
 /* ---------- 헤더 로고 ---------- */
 .brand-logo { display: block; width: 138px; height: auto; filter: drop-shadow(0 0 10px rgba(150, 120, 255, 0.45)); }
 @media (max-width: 700px) { .brand-logo { width: 118px; } }
+
+/* ---------- 시즌 효과: 12/24~25 크리스마스, 12/26~31 연말 (components/seasonal-fx.tsx) ---------- */
+.fx-canvas { position: fixed; inset: 0; width: 100%; height: 100%; pointer-events: none; z-index: 30; }
+.fx-lights { position: fixed; top: 0; left: 0; right: 0; height: 14px; pointer-events: none; z-index: 31;
+  background-image:
+    radial-gradient(circle at 8px 7px, #ff4d6d 0 3px, transparent 4px),
+    radial-gradient(circle at 36px 7px, #ffd166 0 3px, transparent 4px),
+    radial-gradient(circle at 64px 7px, #4ade80 0 3px, transparent 4px),
+    radial-gradient(circle at 92px 7px, #7aa7ff 0 3px, transparent 4px);
+  background-size: 112px 14px; background-repeat: repeat-x;
+  filter: drop-shadow(0 0 4px rgba(255, 255, 255, 0.55)); animation: fx-twinkle 2.2s ease-in-out infinite alternate; }
+@keyframes fx-twinkle { from { opacity: 0.5; } to { opacity: 1; } }
+.fx-pill { position: fixed; left: 16px; bottom: 16px; z-index: 35; display: flex; align-items: center; gap: 8px; padding: 6px 6px 6px 14px; border-radius: 999px; font-size: 13px; color: #fff; background: rgba(20, 14, 52, 0.78); border: 1px solid rgba(255, 255, 255, 0.18); backdrop-filter: blur(10px); box-shadow: 0 8px 24px -8px rgba(0, 0, 0, 0.6); }
+.fx-pill button { border: 0; border-radius: 999px; padding: 5px 11px; font-size: 12px; background: rgba(255, 255, 255, 0.14); color: #ece5ff; }
+html[data-season="xmas"] .bg-aurora {
+  background:
+    radial-gradient(38% 32% at 18% 16%, rgba(112, 76, 240, 0.34), transparent 70%),
+    radial-gradient(34% 30% at 84% 20%, rgba(255, 77, 109, 0.2), transparent 70%),
+    radial-gradient(40% 36% at 60% 92%, rgba(74, 222, 128, 0.16), transparent 70%);
+}
+html[data-season="newyear"] .bg-aurora {
+  background:
+    radial-gradient(38% 32% at 18% 16%, rgba(112, 76, 240, 0.34), transparent 70%),
+    radial-gradient(36% 32% at 84% 22%, rgba(255, 217, 120, 0.26), transparent 70%),
+    radial-gradient(40% 36% at 60% 92%, rgba(255, 158, 196, 0.18), transparent 70%);
+}
+@media (max-width: 700px) { .fx-pill { bottom: calc(88px + env(safe-area-inset-bottom)); } }
+@media (prefers-reduced-motion: reduce) { .fx-lights { animation: none; } }
