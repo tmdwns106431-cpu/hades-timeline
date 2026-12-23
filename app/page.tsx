@@ -25,7 +25,7 @@ export default function HomePage() {
     const past = events.filter((event) => event.date <= today);
     const latestRelease = past.find((event) => event.category === "음원") ?? null;
     const onThisDay = events.filter((event) => event.date.slice(5) === today.slice(5) && event.date.slice(0, 4) < today.slice(0, 4)).slice(0, 3);
-    const upcoming = events.filter((event) => isUpcoming(event, today, nowTime)).sort((a, b) => a.date.localeCompare(b.date) || (a.time ?? "").localeCompare(b.time ?? "")).slice(0, 4);
+    const upcoming = events.filter((event) => isUpcoming(event, today, nowTime)).sort((a, b) => a.date.localeCompare(b.date) || (a.time ?? "").localeCompare(b.time ?? ""));
     const marked = past.filter((event) => event.pinned || event.important);
     const pool = marked.length >= 2 ? marked : past;
     const milestones = pool.slice(0, 4).reverse();
@@ -112,7 +112,7 @@ export default function HomePage() {
       <section className="gp">
         <div className="ph"><span>다가오는 일정</span><Link href="/timeline" className="sb">더보기 &gt;</Link></div>
         {upcoming.length ? (
-          <ul className="sched">
+          <ul className="sched sched-scroll">
             {upcoming.map((event) => (
               <li key={event.id}>
                 <span className="dtb o">{formatShortDate(event.date).replace(".", "\n")}</span>
