@@ -52,7 +52,7 @@ export function SeasonalFx() {
     const ctx = canvas?.getContext("2d");
     if (!canvas || !ctx) return;
 
-    const dpr = Math.min(window.devicePixelRatio || 1, 2);
+    const dpr = 1;
     let w = 0;
     let h = 0;
     const resize = () => {
@@ -78,17 +78,17 @@ export function SeasonalFx() {
     let nextBurst = 0.8;
 
     if (mode === "xmas") {
-      const count = small ? 56 : 130;
+      const count = small ? 18 : 40;
       for (let i = 0; i < count; i++) flakes.push({ x: rand(0, w), y: rand(0, h), r: rand(1.4, 4.4), vy: rand(24, 62), sway: rand(10, 30), phase: rand(0, 6.28), a: rand(0.45, 0.95) });
     } else {
-      const count = small ? 34 : 70;
+      const count = small ? 14 : 30;
       for (let i = 0; i < count; i++) pieces.push({ x: rand(0, w), y: rand(-h, h), pw: rand(5, 9), ph: rand(8, 14), rot: rand(0, 6.28), vr: rand(-3, 3), vy: rand(36, 80), vx: rand(-14, 14), color: CONFETTI[Math.floor(rand(0, CONFETTI.length))] });
     }
 
     const burst = () => {
       const cx = rand(w * 0.15, w * 0.85);
       const cy = rand(h * 0.12, h * 0.45);
-      const n = small ? 28 : 44;
+      const n = small ? 18 : 26;
       const speed = small ? 120 : 170;
       const color = SPARK[Math.floor(rand(0, SPARK.length))];
       for (let i = 0; i < n; i++) {
@@ -102,6 +102,8 @@ export function SeasonalFx() {
     let last = performance.now();
     let t = 0;
     const frame = (now: number) => {
+      // 초당 약 30번만 그려서 부담을 줄여요
+      if (!reduced && now - last < 32) { raf = requestAnimationFrame(frame); return; }
       const dt = Math.min((now - last) / 1000, 0.05);
       last = now;
       t += dt;
@@ -155,9 +157,17 @@ export function SeasonalFx() {
     };
     if (reduced) frame(performance.now()); else raf = requestAnimationFrame(frame);
 
+    // 다른 창을 보고 있을 때는 멈춰요
+    const pause = () => cancelAnimationFrame(raf);
+    const resume = () => { if (reduced) return; cancelAnimationFrame(raf); last = performance.now(); raf = requestAnimationFrame(frame); };
+    window.addEventListener("blur", pause);
+    window.addEventListener("focus", resume);
+
     return () => {
       cancelAnimationFrame(raf);
       window.removeEventListener("resize", resize);
+      window.removeEventListener("blur", pause);
+      window.removeEventListener("focus", resume);
     };
   }, [mode, enabled]);
 
@@ -173,7 +183,6 @@ export function SeasonalFx() {
     <>
       {enabled && <canvas ref={canvasRef} className="fx-canvas" aria-hidden="true" />}
       {enabled && mode === "xmas" && <div className="fx-lights" aria-hidden="true" />}
-      {enabled && mode === "xmas" && <div className="fx-drift" aria-hidden="true" />}
       <div className="fx-pill" role="status">
         <span>{mode === "xmas" ? "🎄 Merry Christmas" : "🎆 Happy New Year"}</span>
         <button type="button" onClick={toggle} aria-pressed={enabled}>{enabled ? "효과 끄기" : "효과 켜기"}</button>

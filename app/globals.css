@@ -498,3 +498,11 @@ html[data-season="newyear"] .sign::before { content: "2027"; display: block; mar
 html[data-bday="ddinggyul"] .mc[href="/members/ddinggyul"] { box-shadow: 0 0 0 2px #fff3c4, 0 0 34px 8px #ffd85a; }
 html[data-bday="ddinggyul"] .mc[href="/members/ddinggyul"] b::before { content: "🎂 "; }
 @media (max-width: 700px) { .bday-banner { font-size: 17px; padding: 12px 14px; } }
+
+/* ---------- 최적화: 흐림 효과와 계속 도는 배경 애니메이션 끄기 ---------- */
+*, *::before, *::after { -webkit-backdrop-filter: none !important; backdrop-filter: none !important; }
+[class*="aurora"], [class*="aurora"]::before, [class*="aurora"]::after,
+.bg-grid, .bg-grid::before, .bg-grid::after,
+[class*="bg-"], [class*="bg-"] *, [class*="bg-"]::before, [class*="bg-"]::after,
+.fx-lights, .fx-lights::before, .fx-lights::after,
+.strip li.last i::after, .tl-axis i::after { animation: none !important; }
