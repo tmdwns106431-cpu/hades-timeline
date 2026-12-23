@@ -493,13 +493,8 @@ html[data-season="newyear"] .sign::before { content: "2027"; display: block; mar
 @media (prefers-reduced-motion: reduce) { html[data-season="xmas"] .sign::before, html[data-season="newyear"] .sign::before { animation: none; } }
 
 /* ---------- 띵귤 생일 효과: 12/24 (components/birthday-fx.tsx) ---------- */
-.bday-balloons { position: fixed; inset: 0; overflow: hidden; pointer-events: none; z-index: 32; }
-.bday-balloons i { position: absolute; top: 100%; width: 30px; height: 38px; border-radius: 50%; opacity: 0.85; background: radial-gradient(circle at 34% 28%, #fff, var(--b) 45%); animation: bday-rise linear infinite; }
-.bday-balloons i::after { content: ""; position: absolute; left: 50%; top: 100%; width: 1px; height: 44px; background: rgba(255, 255, 255, 0.45); }
-@keyframes bday-rise { to { transform: translateY(calc(-100vh - 120px)); } }
-.bday-pill { position: fixed; left: 50%; bottom: 16px; transform: translateX(-50%); z-index: 36; display: flex; align-items: center; gap: 10px; white-space: nowrap; padding: 8px 8px 8px 18px; border-radius: 999px; font-size: 14px; font-weight: 700; color: #2b1d00; background: linear-gradient(90deg, #ffe999, #ffd85a); box-shadow: 0 0 26px rgba(255, 216, 90, 0.6); }
-.bday-pill button { border: 0; border-radius: 999px; padding: 5px 11px; font-size: 12px; background: rgba(0, 0, 0, 0.12); color: #2b1d00; }
+.bday-banner { display: flex; justify-content: center; align-items: center; flex-wrap: wrap; gap: 8px 16px; margin: 0 0 18px; padding: 14px 20px; border-radius: 18px; text-align: center; font-size: 22px; font-weight: 800; color: #2b1d00; background: linear-gradient(90deg, #ffe999, #ffd85a, #ffe999); box-shadow: 0 0 30px rgba(255, 216, 90, 0.6); }
+.bday-banner button { border: 0; border-radius: 999px; padding: 5px 11px; font-size: 12px; font-weight: 600; background: rgba(0, 0, 0, 0.12); color: #2b1d00; }
 html[data-bday="ddinggyul"] .mc[href="/members/ddinggyul"] { box-shadow: 0 0 0 2px #fff3c4, 0 0 34px 8px #ffd85a; }
 html[data-bday="ddinggyul"] .mc[href="/members/ddinggyul"] b::before { content: "🎂 "; }
-@media (max-width: 700px) { .bday-pill { bottom: calc(140px + env(safe-area-inset-bottom)); } }
-@media (prefers-reduced-motion: reduce) { .bday-balloons { display: none; } }
+@media (max-width: 700px) { .bday-banner { font-size: 17px; padding: 12px 14px; } }

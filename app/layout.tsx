@@ -3,7 +3,6 @@ import "./globals.css";
 import { StoreProvider } from "@/lib/store";
 import { SiteShell } from "@/components/site-shell";
 import { SeasonalFx } from "@/components/seasonal-fx";
-import { BirthdayFx } from "@/components/birthday-fx";
 
 const siteUrl = process.env.VERCEL_PROJECT_PRODUCTION_URL
   ? `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}`
@@ -42,7 +41,6 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
           <SiteShell>{children}</SiteShell>
         </StoreProvider>
         <SeasonalFx />
-        <BirthdayFx />
       </body>
     </html>
   );
