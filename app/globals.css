@@ -506,3 +506,8 @@ html[data-bday="ddinggyul"] .mc[href="/members/ddinggyul"] b::before { content: 
 [class*="bg-"], [class*="bg-"] *, [class*="bg-"]::before, [class*="bg-"]::after,
 .fx-lights, .fx-lights::before, .fx-lights::after,
 .strip li.last i::after, .tl-axis i::after { animation: none !important; }
+
+/* 생일 영어 문구: 싸인체 (Great Vibes) */
+@font-face { font-family: "Great Vibes"; src: url("/fonts/great-vibes.woff2") format("woff2"); font-display: swap; }
+.bday-banner .bday-en { flex-basis: 100%; font-family: "Great Vibes", cursive; font-size: 54px; font-weight: 400; line-height: 1.25; }
+@media (max-width: 700px) { .bday-banner .bday-en { font-size: 36px; } }

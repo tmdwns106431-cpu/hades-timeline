@@ -36,6 +36,7 @@ export function BirthdayFx() {
 
   return (
       <div className="bday-banner" role="status">
+        <span className="bday-en" lang="en">Happy Birthday, Singgyul</span>
         <span>🎂 {BIRTHDAY.name} 생일 축하해! 🎉</span>
         <button type="button" onClick={() => setEnabled(!enabled)} aria-pressed={enabled}>{enabled ? "효과 끄기" : "효과 켜기"}</button>
       </div>

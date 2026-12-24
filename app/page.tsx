@@ -101,7 +101,7 @@ export default function HomePage() {
             {milestones.map((event, index) => (
               <li key={event.id} className={index === milestones.length - 1 ? "last" : ""}>
                 <i />
-                <b className="o">{formatDate(event.date).slice(0, 7)}</b>
+                <b className="o">{formatDate(event.date)}</b>
                 <span>{event.title}</span>
               </li>
             ))}
