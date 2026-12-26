@@ -9,6 +9,7 @@ import { Calendar } from "@/components/calendar";
 import { EventCard } from "@/components/event-card";
 import { MemberAvatar } from "@/components/member-avatar";
 import { SoopImport } from "@/components/soop-import";
+import { TrophyCase } from "@/components/trophy-case";
 import { MEMBERS, MONTH_NAMES, eventHasMember, isUpcoming, youtubeId, type TimelineEvent } from "@/lib/timeline";
 import { useKoreaNow } from "@/lib/use-clock";
 
@@ -258,6 +259,8 @@ export function TimelineView() {
               <div className="pinned-grid">{pinned.map((event) => <EventCard key={event.id} event={event} compact />)}</div>
             </section>
           )}
+
+          {category === "수상" && <TrophyCase awards={filtered} />}
 
           <p className="count m">{loading ? "불러오는 중…" : `기록 ${filtered.length}개`}</p>
 

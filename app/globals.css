@@ -511,3 +511,23 @@ html[data-bday="ddinggyul"] .mc[href="/members/ddinggyul"] b::before { content: 
 @font-face { font-family: "Great Vibes"; src: url("/fonts/great-vibes.woff2") format("woff2"); font-display: swap; }
 .bday-banner .bday-en { flex-basis: 100%; font-family: "Great Vibes", cursive; font-size: 54px; font-weight: 400; line-height: 1.25; }
 @media (max-width: 700px) { .bday-banner .bday-en { font-size: 36px; } }
+
+/* 수상 트로피 진열장 (components/trophy-case.tsx) */
+.trophy-case { padding: 18px; margin-bottom: 18px; }
+.trophy-case ul { list-style: none; margin: 12px 0 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(160px, 1fr)); gap: 18px 12px; }
+.trophy-case a { display: flex; flex-direction: column; align-items: center; gap: 4px; height: 100%; padding: 14px 8px 10px; text-align: center; border-bottom: 5px solid rgba(242, 196, 77, 0.55); border-radius: 12px; background: radial-gradient(ellipse at 50% 0%, rgba(255, 226, 140, 0.22), transparent 70%); }
+.trophy-case a:hover, .trophy-case a:focus-visible { background-color: rgba(255, 226, 140, 0.1); }
+.trophy-case svg { width: 130px; height: 216px; max-width: 100%; }
+.trophy-case b { font-size: 13px; line-height: 1.4; }
+.trophy-case span { font-size: 11px; opacity: 0.7; }
+
+/* 데뷔 1주년 팝업 (components/debut-popup.tsx) */
+.debut-back { position: fixed; inset: 0; z-index: 100; display: grid; place-items: center; padding: 16px; background: rgba(5, 3, 14, 0.75); }
+.debut-box { width: min(520px, 100%); max-height: 90vh; overflow-y: auto; padding: 26px 18px 22px; text-align: center; color: #fff; border: 2px solid #ffd85a; border-radius: 22px; background: linear-gradient(160deg, #35215f, #120c24); box-shadow: 0 0 40px rgba(150, 110, 255, 0.55); }
+.debut-en { margin: 0; font-family: "Great Vibes", cursive; font-size: 44px; color: #ffe999; }
+.debut-box h2 { margin: 6px 0 18px; font-size: 21px; }
+.debut-box ul { list-style: none; margin: 0 0 16px; padding: 0; display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; }
+.debut-box li { display: flex; flex-direction: column; align-items: center; gap: 5px; font-size: 13px; }
+.debut-box li img { width: 76px; height: 76px; border-radius: 50%; border: 3px solid; object-fit: cover; object-position: top; }
+.debut-box > p:not(.debut-en) { font-size: 13px; margin: 0 0 16px; }
+.debut-box button { border: 0; border-radius: 999px; padding: 9px 30px; font-weight: 700; color: #2b1d00; background: #ffd85a; cursor: pointer; }

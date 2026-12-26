@@ -9,6 +9,7 @@ import { LoginModal } from "@/components/login-modal";
 import { EventEditor } from "@/components/event-editor";
 import { SocialLinks } from "@/components/social-links";
 import { BirthdayFx } from "@/components/birthday-fx";
+import { DebutPopup } from "@/components/debut-popup";
 
 const ICONS: Record<string, React.ReactNode> = {
   "/": <path d="M3 11l9-8 9 8v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z" />,
@@ -89,6 +90,7 @@ export function SiteShell({ children }: { children: React.ReactNode }) {
       )}
 
       <BirthdayFx />
+      <DebutPopup />
 
       <main>{children}</main>
 

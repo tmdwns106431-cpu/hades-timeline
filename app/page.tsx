@@ -36,6 +36,7 @@ export default function HomePage() {
 
   return (
     <div className="home">
+
       <section className="gp hero">
         <div className="hero-ring" aria-hidden="true" />
         <div className="hero-text">
