@@ -7,7 +7,6 @@ import { MEMBERS } from "@/lib/timeline";
 // 데뷔 1주년 축하 팝업 (한국 시간 기준 하루 동안)
 // 날짜를 바꾸려면 SHOW_ON 만 고치세요. 미리보기: 주소 끝에 ?fx=debut
 const SHOW_ON = "2026-12-26";
-const KEY = `hades-debut-popup-${SHOW_ON}`;
 
 export function DebutPopup() {
   const [open, setOpen] = useState(false);
@@ -16,19 +15,15 @@ export function DebutPopup() {
     const timer = window.setTimeout(() => {
       const preview = new URLSearchParams(window.location.search).get("fx") === "debut";
       const today = new Intl.DateTimeFormat("en-CA", { timeZone: "Asia/Seoul" }).format(new Date());
-      let closed = false;
-      try { closed = localStorage.getItem(KEY) === "1"; } catch {}
-      setOpen(preview || (today === SHOW_ON && !closed));
+      setOpen(preview || today === SHOW_ON);
     }, 0);
     return () => window.clearTimeout(timer);
   }, []);
 
   if (!open) return null;
 
-  const close = () => {
-    try { localStorage.setItem(KEY, "1"); } catch {}
-    setOpen(false);
-  };
+  // 닫아도 새로고침하면 다시 보여요
+  const close = () => setOpen(false);
 
   return (
     <div className="debut-back" onClick={close} onKeyDown={(e) => e.key === "Escape" && close()}>
