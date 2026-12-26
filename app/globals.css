@@ -528,6 +528,6 @@ html[data-bday="ddinggyul"] .mc[href="/members/ddinggyul"] b::before { content: 
 .debut-box h2 { margin: 6px 0 18px; font-size: 21px; }
 .debut-box ul { list-style: none; margin: 0 0 16px; padding: 0; display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; }
 .debut-box li { display: flex; flex-direction: column; align-items: center; gap: 5px; font-size: 13px; }
-.debut-box li img { width: 76px; height: 76px; border-radius: 50%; border: 3px solid; object-fit: cover; object-position: top; }
+.debut-box li img { width: 76px; height: 76px; border-radius: 50%; border: 3px solid; object-fit: cover; object-position: 50% 40%; }
 .debut-box > p:not(.debut-en) { font-size: 13px; margin: 0 0 16px; }
 .debut-box button { border: 0; border-radius: 999px; padding: 9px 30px; font-weight: 700; color: #2b1d00; background: #ffd85a; cursor: pointer; }
